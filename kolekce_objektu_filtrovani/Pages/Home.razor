@@ -75,7 +75,7 @@
                 @(HledanyZamestnanec != null ? HledanyZamestnanec.Jmeno : "Nenalezen") </p>
             <p>
                 <strong>Máme zaměstnance s platem nad 100k?</strong> 
-                @(ExistujeReditel ? "Ano" : "Ne") </p>
+                @(VysokyPlat ? "Ano" : "Ne") </p>
         </div>
     </div>
 </div>
@@ -95,7 +95,7 @@
     private double PrumernyPlat => zamestnanci.Average(z => z.Plat); // .Average() vypočítá aritmetický průměr platů
     private double NejvyssiPlat => zamestnanci.Max(z => z.Plat); // .Max() najde absolutně nejvyšší hodnotu platu
     
-    private bool ExistujeReditel => zamestnanci.Any(z => z.Plat > 100000); // .Any() vrací true, pokud alespoň jeden splní podmínku
+    private bool VysokyPlat => zamestnanci.Any(z => z.Plat > 100000); // .Any() vrací true, pokud alespoň jeden splní podmínku
 
     private Zamestnanec? HledanyZamestnanec => zamestnanci.FirstOrDefault(z => z.Id == 3); // .FirstOrDefault() najde prvního s ID 3, jinak vrátí null
 
